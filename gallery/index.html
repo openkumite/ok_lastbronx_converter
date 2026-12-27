@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Last Bronx · Resource archive</title>
+<link rel="stylesheet" href="gallery.css">
+<script src="catalog.js" defer></script>
+<script src="viewer.js" defer></script>
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<header><b><i></i> OPENKUMITE</b><span>DISC ARCHIVE &nbsp; / &nbsp; <strong id="disc"></strong></span></header>
+<div id="layout">
+<aside><h1>LAST <em>BRONX</em></h1><small>SATURN &nbsp; · &nbsp; 1997</small><nav aria-label="Resource type"></nav></aside>
+<main>
+<section id="scene" hidden>
+<div class="toolbar"><h2 id="who"></h2><div id="costumes" class="set"></div></div>
+<div id="picks" class="set"></div>
+<div id="view">
+<div id="screen">
+<canvas id="canvas" tabindex="0" aria-label="3D view. Drag to rotate, scroll to zoom"></canvas>
+<span id="hint">Drag to rotate &nbsp;·&nbsp; Right-drag to move &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; Double-click to reset</span>
+<span id="status" role="status"></span>
+</div>
+<div id="player">
+<button id="play" aria-label="Play or pause"></button>
+<input type="range" id="seek" min="0" value="0" step="1" aria-label="Frame">
+<span id="frame"></span>
+<label>Speed <select id="speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+<label><input type="checkbox" id="loop" checked> Loop</label>
+<label><input type="checkbox" id="follow" checked> Follow</label>
+</div>
+<div class="line"><span id="facts"></span><label><input type="checkbox" id="smooth"> Smooth textures</label></div>
+</div>
+<div id="side"><input type="search" id="find" placeholder="Find an animation" aria-label="Find an animation"><div id="clips"></div><div id="links" class="set"></div></div>
+</section>
+<section id="files" hidden>
+<div class="toolbar"><h2 id="title"></h2><input type="search" id="search" placeholder="Find a name" aria-label="Find a name"></div>
+<p id="note"></p><div id="grid"></div>
+</section>
+</main>
+</div>
+<dialog aria-labelledby="name"><div class="top"><strong id="name"></strong><div><button id="back" aria-label="Previous">←</button><button id="ahead" aria-label="Next">→</button><button id="close" aria-label="Close">✕</button></div></div><div id="display"></div><div id="more" class="line"></div></dialog>
+<noscript>Enable JavaScript to browse the local archive.</noscript>
+</body>
+</html>
