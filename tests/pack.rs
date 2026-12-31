@@ -151,7 +151,7 @@ fn the_whole_disc() {
     assert_eq!(one.0.into_inner().unwrap(), files);
     let count = |list: &str| m[list].as_array().unwrap().len();
     let lists = ["fighters", "arenas", "music", "movies", "voices", "sfx", "vfx", "images", "resources"];
-    assert_eq!(lists.map(count), [9, 9, 22, 10, 64, 37, 27, 52, 418]);
+    assert_eq!(lists.map(count), [9, 9, 22, 10, 64, 117, 27, 52, 418]);
     let fighters = m["fighters"].as_array().unwrap();
     let models: Vec<_> = fighters.iter().flat_map(|f| f["models"].as_array().unwrap()).collect();
     assert_eq!(models.len(), 27);
@@ -207,7 +207,7 @@ fn damaged_files() {
     for name in ["CMNSPR.BIN", "PMENU.BIN", "JOE_W.BIN", "DOGUMA.BIN"].map(read) {
         for round in 0..12 {
             let d = damage(&name, round);
-            let _ = (media::effects(&d), media::pieces(&d), media::painting(&d), media::bank(&d));
+            let _ = (media::effects(&d), media::pieces(&d), media::painting(&d), media::sounds(&d));
         }
     }
 }

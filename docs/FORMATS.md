@@ -57,5 +57,6 @@ The root turns X, Z, Y, the other joints X, Y, Z.
 ## Sound (`src/media.rs`)
 
 - `SR_*.BIN` and speech such as `Y_01.BIN`: 16-bit samples without a header.
-- `.SND`: SCSP tone banks (voices, layers of 32 bytes: start address, 8 or 16 bits, count), or sequences (not read).
+- `.SND`: SCSP tone banks (voices, layers of 32 bytes: start address, 8 or 16 bits, count), or sequences (not read). A
+  fighter's (`JOE.SND`) has a sequence for each cry, then the bank with the cries.
 - `.AVI`: Duck TrueMotion 1.

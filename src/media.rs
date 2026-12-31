@@ -29,8 +29,17 @@ pub fn is_voice(name: &str) -> bool {
     name.starts_with("SR_") || matches!(name.as_bytes(), [_, b'_', n, _, ..] if n.is_ascii_digit())
 }
 
-/// The samples of an SCSP tone bank. `None` for the sequence files that share the extension.
-pub fn bank(d: &[u8]) -> Option<Vec<Vec<i16>>> {
+/// The samples of a sound file: a tone bank, or a fighter's cries, whose bank lies behind as many sequences as it has
+/// samples, each of which plays one. `None` for the sequence files that share the extension.
+pub fn sounds(d: &[u8]) -> Option<Vec<Vec<i16>>> {
+    bank(d).or_else(|| {
+        let count = usize::from(u16(d, 0).ok().filter(|n| (1..32).contains(n))?);
+        (2..0x400).step_by(2).find_map(|at| bank(d.get(at..)?).filter(|all| all.len() == count))
+    })
+}
+
+/// The samples of an SCSP tone bank.
+fn bank(d: &[u8]) -> Option<Vec<Vec<i16>>> {
     let mixer = u16(d, 0).ok()? as usize;
     if mixer < 10 || !mixer.is_multiple_of(2) || !(1..4).all(|i| u16(d, 2 * i).is_ok_and(|v| v as usize > mixer)) {
         return None;
@@ -148,9 +157,27 @@ mod tests {
     #[test]
     fn bad_files_are_refused() {
         assert!(bank(&[0; 64]).is_none());
+        assert!(sounds(&[0; 64]).is_none());
         assert!(bank(&[0, 10, 0, 20, 0, 20, 0, 20, 0xff, 0xff]).is_none());
         assert!(pieces(&[0, 0, 0, 1, 5]).is_none());
         assert!(effects(&[0; 100]).is_err());
+    }
+
+    #[test]
+    fn cries_lie_behind_their_sequences() {
+        // One voice of one layer: four samples of 16 bits, 48 bytes into the bank.
+        let mut tones = vec![0, 10, 0, 20, 0, 20, 0, 20, 0, 12, 0, 0, 0, 0, 0, 0];
+        tones.extend([0, 0, 0, 0, 0, 48, 0, 0, 0, 4]);
+        tones.resize(48, 0);
+        tones.extend([0, 1, 0, 2, 0, 3, 0, 4]);
+        assert_eq!(bank(&tones), Some(vec![vec![1, 2, 3, 4]]));
+        let mut file = vec![0, 1, 0, 0, 0, 6];
+        file.resize(40, 0);
+        file.extend(&tones);
+        assert_eq!(sounds(&file), Some(vec![vec![1, 2, 3, 4]]));
+        // (two sequences, and a sample for one)
+        file[1] = 2;
+        assert!(sounds(&file).is_none());
     }
 
     #[test]
