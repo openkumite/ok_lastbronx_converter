@@ -36,7 +36,7 @@ DISC is any image `ok_converter_common` reads that keeps the CD audio: `.cue` / 
 | `assets/movies` | the opening and the endings, the disc's own TrueMotion AVI |
 | `assets/raw` | the disc's other files |
 
-The USA disc gives 9 fighters (27 models, 1 618 motions), 9 arenas, 22 tracks, 10 movies, 64 voices, 37 sound samples and
+The USA disc gives 9 fighters (27 models, 1 618 motions), 9 arenas, 22 tracks, 10 movies, 64 voices, 117 sound samples and
 52 pictures. The fields are in [src/pack.rs](src/pack.rs), the disc's formats in [docs/FORMATS.md](docs/FORMATS.md).
 
 Clips are named by motion bank and position, as the disc has no names for them: `BAS_012` is a fighter's move 12,

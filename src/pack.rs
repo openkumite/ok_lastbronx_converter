@@ -233,7 +233,7 @@ fn file(w: &mut Writer, name: &str, d: &[u8]) -> Result<()> {
         let seconds = d.len() / 2 / media::RATE as usize;
         w.add("voices", json!({"name": voice_title(stem), "file": file, "seconds": seconds}));
     } else if name.ends_with(".SND") {
-        for (i, s) in media::bank(d).unwrap_or_default().iter().enumerate() {
+        for (i, s) in media::sounds(d).unwrap_or_default().iter().enumerate() {
             let file = w.save(format!("sfx/{stem}_{i:02}.wav"), &media::wav(s))?;
             w.add("sfx", json!({"name": format!("{stem} {i:02}"), "file": file}));
         }
